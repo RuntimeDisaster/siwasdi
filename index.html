@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SIWASDI - KDKMP Sirnajaya</title>
+<style>
+:root{--hijau:#14452f;--merah:#a61b1b;--bg:#f2f3f1;--garis:#d5d9d5;--abu:#5c665f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#16201a;font:15px/1.5 system-ui,sans-serif}
+[hidden]{display:none!important}
+header{background:var(--hijau);color:#fff;padding:14px 16px;border-bottom:4px solid var(--merah)}
+header div{max-width:960px;margin:auto}
+h1{margin:0;font-size:22px;letter-spacing:.04em}h2{font-size:17px;margin:0}
+header p,p{margin:0}
+main{max-width:960px;margin:auto;padding:16px;display:flex;flex-direction:column;gap:14px}
+.kartu{background:#fff;border:1px solid var(--garis);border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.awas{border:2px solid var(--merah);background:#fff5f4;color:#6d0f0f;border-radius:8px;padding:12px 14px}
+.awas b{display:block;letter-spacing:.06em}
+button,input,select{font:inherit;padding:10px 12px;border:1px solid var(--garis);border-radius:6px;background:#fff;color:inherit;max-width:100%}
+button{cursor:pointer;font-weight:600}button:disabled{opacity:.45;cursor:default}
+.utama{background:var(--hijau);color:#fff;border-color:var(--hijau)}
+.baris{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+nav button[aria-pressed=true],.pilih button[aria-pressed=true]{background:var(--hijau);color:#fff;border-color:var(--hijau)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.angka{font-size:32px;font-weight:700}.abu{color:var(--abu)}
+.pilih button{flex:1;padding:16px;min-width:140px}
+label{display:flex;flex-direction:column;gap:4px;font-weight:600}
+#nik{font:600 20px ui-monospace,monospace}
+.ok{color:var(--hijau);font-weight:700}.tolak{color:var(--merah);font-weight:700}
+.tabel{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--garis);white-space:nowrap}
+</style>
+</head>
+<body>
+<header><div>
+  <h1>SIWASDI</h1>
+  <p>Sistem Pengawasan Distribusi Barang Subsidi</p>
+  <p>KDKMP Sirnajaya, Gununghalu, Bandung Barat</p>
+</div></header>
+<main>
+  <div class="awas"><b>PERHATIAN: PEMBELIAN DIAWASI</b>
+    Setiap pembelian dicatat berdasarkan NIK KTP. Satu NIK hanya berhak membeli 1 karung beras SPHP 5 Kg dan 1 pouch Minyakita. Pembelian ganda ditolak sistem. Penimbunan dan penyalahgunaan barang subsidi dapat diproses sesuai hukum yang berlaku.</div>
+
+  <p id="status" role="status">Memuat sistem...</p>
+
+  <section id="masuk" class="kartu" hidden>
+    <h2>Login Petugas</h2>
+    <p class="abu">Hanya akun Google yang sudah didaftarkan pengurus yang dapat mengakses sistem.</p>
+    <button id="b-masuk" class="utama">Masuk dengan Google</button>
+  </section>
+
+  <div id="app" hidden>
+   <div style="display:flex;flex-direction:column;gap:14px">
+    <div class="baris" style="justify-content:space-between">
+      <span id="siapa" class="abu"></span><button id="b-keluar">Keluar</button>
+    </div>
+    <nav class="baris">
+      <button data-hal="dashboard" aria-pressed="true">Dashboard</button>
+      <button data-hal="transaksi" aria-pressed="false">Transaksi</button>
+      <button data-hal="data" aria-pressed="false">Data dan Laporan</button>
+    </nav>
+
+    <section id="h-dashboard" style="display:flex;flex-direction:column;gap:12px">
+      <div class="grid">
+        <div class="kartu"><h2>Beras SPHP hari ini</h2><div class="angka" id="hari-sphp">0</div><p class="abu">Total: <span id="total-sphp">0</span> karung</p></div>
+        <div class="kartu"><h2>Minyakita hari ini</h2><div class="angka" id="hari-minyakita">0</div><p class="abu">Total: <span id="total-minyakita">0</span> pouch</p></div>
+      </div>
+      <div class="kartu"><h2>7 hari terakhir</h2><div class="tabel"><table><thead><tr><th>Tanggal</th><th>Beras SPHP</th><th>Minyakita</th></tr></thead><tbody id="minggu"></tbody></table></div></div>
+    </section>
+
+    <section id="h-transaksi" class="kartu" hidden>
+      <h2>Pilih jenis transaksi</h2>
+      <div class="baris pilih">
+        <button data-jenis="sphp" aria-pressed="false">Beras SPHP 5 Kg</button>
+        <button data-jenis="minyakita" aria-pressed="false">Minyakita 1 Pouch</button>
+      </div>
+      <form id="form" autocomplete="off" hidden style="display:flex;flex-direction:column;gap:12px">
+        <label>NIK (16 digit, cocokkan dengan KTP asli)<input id="nik" inputmode="numeric" maxlength="16"></label>
+        <p id="cek" aria-live="polite"></p>
+        <label>Nama pembeli<input id="nama" maxlength="80"></label>
+        <label>Alamat (boleh kosong)<input id="alamat" maxlength="150"></label>
+        <button id="simpan" class="utama" disabled>Simpan transaksi</button>
+        <p id="pesan" role="status"></p>
+      </form>
+    </section>
+
+    <section id="h-data" class="kartu" hidden>
+      <h2>Data transaksi</h2>
+      <div class="baris">
+        <select id="f-jenis" aria-label="Jenis barang"><option value="">Semua barang</option><option value="sphp">Beras SPHP</option><option value="minyakita">Minyakita</option></select>
+        <label class="baris">Dari <input type="date" id="f-dari"></label>
+        <label class="baris">Sampai <input type="date" id="f-sampai"></label>
+        <input type="search" id="f-cari" placeholder="Cari NIK atau nama" aria-label="Cari NIK atau nama">
+        <button id="b-pdf" class="utama">Export PDF</button>
+      </div>
+      <p id="jumlah" class="abu"></p>
+      <div class="tabel"><table><thead><tr><th>Waktu</th><th>NIK</th><th>Nama</th><th>Alamat</th><th>Barang</th><th>Petugas</th><th></th></tr></thead><tbody id="isi"></tbody></table></div>
+    </section>
+   </div>
+  </div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.4/jspdf.plugin.autotable.min.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
