@@ -3,73 +3,101 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
 <title>SIWASDI - KDKMP Sirnajaya</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
 <style>
-:root{--hijau:#14452f;--merah:#a61b1b;--bg:#f2f3f1;--garis:#d5d9d5;--abu:#5c665f}
+:root{--merah:#c01f30;--hitam:#0c0c0e;--panel:#161619;--panel2:#1e1e22;--garis:#2e2e34;--putih:#fff;--abu:#a6a6ae}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:#16201a;font:15px/1.5 system-ui,sans-serif}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 100% 0,#c01f3033,transparent 40%),radial-gradient(circle at 0 100%,#c01f3026,transparent 40%),var(--hitam);color:var(--putih);font:15px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;color-scheme:dark}
 [hidden]{display:none!important}
-header{background:var(--hijau);color:#fff;padding:14px 16px;border-bottom:4px solid var(--merah)}
-header div{max-width:960px;margin:auto}
-h1{margin:0;font-size:22px;letter-spacing:.04em}h2{font-size:17px;margin:0}
-header p,p{margin:0}
-main{max-width:960px;margin:auto;padding:16px;display:flex;flex-direction:column;gap:14px}
-.kartu{background:#fff;border:1px solid var(--garis);border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:12px}
-.awas{border:2px solid var(--merah);background:#fff5f4;color:#6d0f0f;border-radius:8px;padding:12px 14px}
-.awas b{display:block;letter-spacing:.06em}
-button,input,select{font:inherit;padding:10px 12px;border:1px solid var(--garis);border-radius:6px;background:#fff;color:inherit;max-width:100%}
-button{cursor:pointer;font-weight:600}button:disabled{opacity:.45;cursor:default}
-.utama{background:var(--hijau);color:#fff;border-color:var(--hijau)}
-.baris{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-nav button[aria-pressed=true],.pilih button[aria-pressed=true]{background:var(--hijau);color:#fff;border-color:var(--hijau)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
-.angka{font-size:32px;font-weight:700}.abu{color:var(--abu)}
-.pilih button{flex:1;padding:16px;min-width:140px}
-label{display:flex;flex-direction:column;gap:4px;font-weight:600}
-#nik{font:600 20px ui-monospace,monospace}
-.ok{color:var(--hijau);font-weight:700}.tolak{color:var(--merah);font-weight:700}
-.tabel{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:14px}
-th,td{text-align:left;padding:8px;border-bottom:1px solid var(--garis);white-space:nowrap}
+h1{margin:0;font-size:24px;font-weight:800;letter-spacing:.1em}h2{margin:0;font-size:17px;font-weight:700}p{margin:0}.abu{color:var(--abu)}
+button,input,select{font:inherit;color:inherit;background:var(--panel2);border:1px solid var(--garis);border-radius:10px;padding:11px 14px;max-width:100%}
+button{cursor:pointer;font-weight:700}button:not(:disabled):hover{filter:brightness(1.2)}button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid #fff9;outline-offset:2px}
+.utama{background:var(--merah);border-color:var(--merah)}
+.logo{background:#fff;border-radius:18px;display:block}
+#status{position:fixed;z-index:5;left:50%;bottom:16px;transform:translateX(-50%);width:min(92%,460px);text-align:center;background:var(--panel2);border:1px solid var(--garis);border-radius:10px;padding:10px 14px}
+#status:empty{display:none}
+#depan{max-width:440px;margin:auto;padding:40px 16px;display:flex;flex-direction:column;gap:18px;text-align:center}
+#depan .logo{width:112px;height:112px;margin:0 auto 12px}
+body:has(#app:not([hidden])) #depan{display:none}
+.kartu{background:var(--panel);border:1px solid var(--garis);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.awas{border:1px solid var(--merah);background:#c01f3022;border-radius:14px;padding:14px 16px;font-size:13px;text-align:left}
+.awas b{display:block;font-size:14px;letter-spacing:.08em;color:#ff8a94}
+#b-masuk{padding:13px}
+#app{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}
+aside{background:var(--panel);border-right:1px solid var(--garis);padding:18px 14px;display:flex;flex-direction:column;gap:18px;position:sticky;top:0;height:100vh}
+.merek{display:flex;gap:12px;align-items:center;line-height:1.25}.merek .logo{width:58px;height:58px;border-radius:12px}.merek b{display:block;letter-spacing:.1em;font-size:18px}.merek span{font-size:12px;color:var(--abu)}
+nav{display:flex;flex-direction:column;gap:6px}
+nav button{display:flex;align-items:center;gap:12px;text-align:left;background:transparent;border-color:transparent}
+nav button[aria-pressed=true]{background:var(--merah)}
+svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.akun{margin-top:auto;display:flex;flex-direction:column;gap:10px;background:var(--panel2);border-radius:12px;padding:12px;font-size:12px;overflow-wrap:anywhere}
+.isi{padding:22px;display:flex;flex-direction:column;gap:16px;width:100%;max-width:1040px;min-width:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.stat{border-radius:14px;padding:16px;background:#c01f3029;border:1px solid #c01f3080}.stat+.stat{background:#ffffff0d;border-color:#ffffff40}
+.stat h2{font-size:14px;color:#ff8a94}.stat+.stat h2{color:#fff}
+.angka{font-size:44px;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums}
+.cepat{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.cepat button{display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 10px;border:0;background:var(--merah)}
+.cepat button:nth-child(2){background:#fff;color:#111}.cepat button:nth-child(3){background:#8f1422}.cepat button:nth-child(4){background:#000;border:1px solid #fff6}
+.baris{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.pilih button{flex:1;min-width:140px;padding:22px 14px;font-size:17px;border-width:2px}
+.pilih button[aria-pressed=true]{background:var(--merah);border-color:#fff}
+label{display:flex;flex-direction:column;gap:5px;font-weight:700;font-size:14px}
+#nik{font:700 23px ui-monospace,monospace;letter-spacing:.08em}
+.ok,.tolak{font-weight:700;border-radius:10px;padding:10px 14px}
+.ok{background:#fff;color:#111}.tolak{background:var(--merah);color:#fff}
+#cek:empty,#pesan:empty{display:none}
+.tabel{overflow-x:auto;border:1px solid var(--garis);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--garis);white-space:nowrap}
+th{background:var(--panel2);font-size:13px}
+td button{padding:5px 10px;color:#ff8a94}
+@media (max-width:760px){#app{display:block}aside{position:static;height:auto;gap:12px;border-right:0;border-bottom:1px solid var(--garis)}nav{flex-direction:row}nav button{flex:1;flex-direction:column;gap:4px;font-size:12px;padding:9px 4px;text-align:center}.akun{flex-direction:row;justify-content:space-between;align-items:center}.isi{padding:14px}}
 </style>
 </head>
 <body>
-<header><div>
-  <h1>SIWASDI</h1>
-  <p>Sistem Pengawasan Distribusi Barang Subsidi</p>
-  <p>KDKMP Sirnajaya, Gununghalu, Bandung Barat</p>
-</div></header>
-<main>
-  <div class="awas"><b>PERHATIAN: PEMBELIAN DIAWASI</b>
-    Setiap pembelian dicatat berdasarkan NIK KTP. Satu NIK hanya berhak membeli 1 karung beras SPHP 5 Kg dan 1 pouch Minyakita. Pembelian ganda ditolak sistem. Penimbunan dan penyalahgunaan barang subsidi dapat diproses sesuai hukum yang berlaku.</div>
-
-  <p id="status" role="status">Memuat sistem...</p>
-
+<p id="status" role="status">Memuat sistem...</p>
+<div id="depan">
+  <div><img class="logo" src="logo.png" alt="Logo Kopdeskel Merah Putih Desa Sirnajaya">
+    <h1>SIWASDI</h1><p class="abu">Sistem Pengawasan Distribusi Barang Subsidi</p><p class="abu">KDKMP Sirnajaya, Gununghalu, Bandung Barat</p></div>
   <section id="masuk" class="kartu" hidden>
-    <h2>Login Petugas</h2>
-    <p class="abu">Hanya akun Google yang sudah didaftarkan pengurus yang dapat mengakses sistem.</p>
+    <h2>Masuk ke Akun</h2>
+    <p class="abu">Gunakan akun Google yang sudah didaftarkan pengurus.</p>
     <button id="b-masuk" class="utama">Masuk dengan Google</button>
   </section>
-
-  <div id="app" hidden>
-   <div style="display:flex;flex-direction:column;gap:14px">
-    <div class="baris" style="justify-content:space-between">
-      <span id="siapa" class="abu"></span><button id="b-keluar">Keluar</button>
-    </div>
-    <nav class="baris">
-      <button data-hal="dashboard" aria-pressed="true">Dashboard</button>
-      <button data-hal="transaksi" aria-pressed="false">Transaksi</button>
-      <button data-hal="data" aria-pressed="false">Data dan Laporan</button>
+  <div class="awas"><b>PERHATIAN: PEMBELIAN DIAWASI</b>
+    Setiap pembelian dicatat berdasarkan NIK KTP. Satu NIK hanya berhak membeli 1 karung beras SPHP 5 Kg dan 1 pouch Minyakita. Pembelian ganda ditolak sistem. Penimbunan dan penyalahgunaan barang subsidi dapat diproses sesuai hukum yang berlaku.</div>
+</div>
+<div id="app" hidden>
+  <aside>
+    <div class="merek"><img class="logo" src="logo.png" alt=""><div><b>SIWASDI</b><span>KDKMP Sirnajaya</span></div></div>
+    <nav>
+      <button data-hal="dashboard" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z"/></svg>Dashboard</button>
+      <button data-hal="transaksi" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Transaksi</button>
+      <button data-hal="data" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Data dan Laporan</button>
     </nav>
-
-    <section id="h-dashboard" style="display:flex;flex-direction:column;gap:12px">
-      <div class="grid">
-        <div class="kartu"><h2>Beras SPHP hari ini</h2><div class="angka" id="hari-sphp">0</div><p class="abu">Total: <span id="total-sphp">0</span> karung</p></div>
-        <div class="kartu"><h2>Minyakita hari ini</h2><div class="angka" id="hari-minyakita">0</div><p class="abu">Total: <span id="total-minyakita">0</span> pouch</p></div>
-      </div>
+    <div class="akun"><span id="siapa"></span><button id="b-keluar">Keluar</button></div>
+  </aside>
+  <main class="isi">
+    <div class="awas"><b>PERHATIAN: PEMBELIAN DIAWASI</b>
+    Setiap pembelian dicatat berdasarkan NIK KTP. Satu NIK hanya berhak membeli 1 karung beras SPHP 5 Kg dan 1 pouch Minyakita. Pembelian ganda ditolak sistem. Penimbunan dan penyalahgunaan barang subsidi dapat diproses sesuai hukum yang berlaku.</div>
+    <section id="h-dashboard" style="display:flex;flex-direction:column;gap:16px">
+      <div class="kartu"><h2>Ringkasan Penjualan</h2><div class="grid">
+        <div class="stat"><h2>Beras SPHP hari ini</h2><div class="angka" id="hari-sphp">0</div><p class="abu">Total: <span id="total-sphp">0</span> karung</p></div>
+        <div class="stat"><h2>Minyakita hari ini</h2><div class="angka" id="hari-minyakita">0</div><p class="abu">Total: <span id="total-minyakita">0</span> pouch</p></div>
+      </div></div>
+      <div class="kartu"><h2>Aksi Cepat</h2><div class="cepat">
+        <button data-ke="transaksi" data-pilih="sphp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Jual Beras SPHP</button>
+        <button data-ke="transaksi" data-pilih="minyakita"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Jual Minyakita</button>
+        <button data-ke="data"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Data Pembeli</button>
+        <button data-ke="data"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6v18h12V7zM14 3v4h4M9 13h6M9 17h6"/></svg>Laporan PDF</button>
+      </div></div>
       <div class="kartu"><h2>7 hari terakhir</h2><div class="tabel"><table><thead><tr><th>Tanggal</th><th>Beras SPHP</th><th>Minyakita</th></tr></thead><tbody id="minggu"></tbody></table></div></div>
     </section>
-
     <section id="h-transaksi" class="kartu" hidden>
       <h2>Pilih jenis transaksi</h2>
       <div class="baris pilih">
@@ -85,7 +113,6 @@ th,td{text-align:left;padding:8px;border-bottom:1px solid var(--garis);white-spa
         <p id="pesan" role="status"></p>
       </form>
     </section>
-
     <section id="h-data" class="kartu" hidden>
       <h2>Data transaksi</h2>
       <div class="baris">
@@ -98,9 +125,14 @@ th,td{text-align:left;padding:8px;border-bottom:1px solid var(--garis);white-spa
       <p id="jumlah" class="abu"></p>
       <div class="tabel"><table><thead><tr><th>Waktu</th><th>NIK</th><th>Nama</th><th>Alamat</th><th>Barang</th><th>Petugas</th><th></th></tr></thead><tbody id="isi"></tbody></table></div>
     </section>
-   </div>
-  </div>
-</main>
+  </main>
+</div>
+<script>
+document.querySelectorAll("[data-ke]").forEach(b=>b.onclick=()=>{
+  document.querySelector('[data-hal="'+b.dataset.ke+'"]').click();
+  if(b.dataset.pilih)document.querySelector('[data-jenis="'+b.dataset.pilih+'"]').click();
+});
+</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.4/jspdf.plugin.autotable.min.js"></script>
 <script type="module" src="app.js"></script>
