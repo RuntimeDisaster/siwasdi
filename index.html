@@ -57,6 +57,9 @@ th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--garis);whi
 th{background:var(--panel2);font-size:13px}
 td button{padding:5px 10px;color:#ff8a94}
 @media (max-width:760px){#app{display:block}aside{position:static;height:auto;gap:12px;border-right:0;border-bottom:1px solid var(--garis)}nav{flex-direction:row}nav button{flex:1;flex-direction:column;gap:4px;font-size:12px;padding:9px 4px;text-align:center}.akun{flex-direction:row;justify-content:space-between;align-items:center}.isi{padding:14px}}
+.saran{display:flex;flex-direction:column;gap:6px}
+.saran button{text-align:left;font-weight:400}.saran b{display:block}.saran small{color:var(--abu)}
+#p-pesan:empty{display:none}
 </style>
 </head>
 <body>
@@ -79,6 +82,7 @@ td button{padding:5px 10px;color:#ff8a94}
       <button data-hal="dashboard" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z"/></svg>Dashboard</button>
       <button data-hal="transaksi" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Transaksi</button>
       <button data-hal="data" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Data dan Laporan</button>
+      <button data-hal="petugas" id="nav-petugas" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 20v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 10a4 4 0 1 0 0-8 4 4 0 0 0 0 8M19 8v6M22 11h-6"/></svg>Petugas</button>
     </nav>
     <div class="akun"><span id="siapa"></span><button id="b-keluar">Keluar</button></div>
   </aside>
@@ -106,6 +110,7 @@ td button{padding:5px 10px;color:#ff8a94}
       </div>
       <form id="form" autocomplete="off" hidden style="display:flex;flex-direction:column;gap:12px">
         <label>NIK (16 digit, cocokkan dengan KTP asli)<input id="nik" inputmode="numeric" maxlength="16"></label>
+        <div id="saran" class="saran" hidden></div>
         <p id="cek" aria-live="polite"></p>
         <label>Nama pembeli<input id="nama" maxlength="80"></label>
         <label>Alamat (boleh kosong)<input id="alamat" maxlength="150"></label>
@@ -124,6 +129,17 @@ td button{padding:5px 10px;color:#ff8a94}
       </div>
       <p id="jumlah" class="abu"></p>
       <div class="tabel"><table><thead><tr><th>Waktu</th><th>NIK</th><th>Nama</th><th>Alamat</th><th>Barang</th><th>Petugas</th><th></th></tr></thead><tbody id="isi"></tbody></table></div>
+    </section>
+    <section id="h-petugas" class="kartu" hidden>
+      <h2>Kelola petugas</h2>
+      <form id="f-petugas" style="display:flex;flex-direction:column;gap:12px" autocomplete="off">
+        <label>Nama petugas<input id="p-nama" maxlength="80" required></label>
+        <label>Gmail petugas<input id="p-email" type="email" maxlength="120" required></label>
+        <label>Peran<select id="p-peran"><option value="kasir">Kasir</option><option value="admin">Admin</option></select></label>
+        <button class="utama">Simpan petugas</button>
+        <p id="p-pesan" role="status"></p>
+      </form>
+      <div class="tabel"><table><thead><tr><th>Nama</th><th>Gmail</th><th>Peran</th><th></th></tr></thead><tbody id="p-isi"></tbody></table></div>
     </section>
   </main>
 </div>

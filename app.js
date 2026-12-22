@@ -1,7 +1,7 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged }
   from "https://www.gstatic.com/firebasejs/12.4.0/firebase-auth.js";
-import { getFirestore, doc, getDoc, deleteDoc, collection, query, orderBy, onSnapshot, runTransaction, serverTimestamp }
+import { getFirestore, doc, getDoc, setDoc, deleteDoc, collection, query, orderBy, onSnapshot, runTransaction, serverTimestamp }
   from "https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore.js";
 import { firebaseConfig } from "./firebase-config.js";
 
@@ -10,7 +10,7 @@ const NAMA = { sphp: "Beras SPHP 5 Kg", minyakita: "Minyakita 1 Pouch" };
 const ZONA = "Asia/Jakarta";
 const hari = d => d.toLocaleDateString("en-CA", { timeZone: ZONA }); // YYYY-MM-DD
 const waktu = d => d.toLocaleString("id-ID", { timeZone: ZONA, dateStyle: "medium", timeStyle: "short" });
-let data = [], user = null, peran = "", jenis = "", stop = null, sibuk = false, urutCek = 0;
+let data = [], user = null, peran = "", jenis = "", stop = null, stopPetugas = null, sibuk = false, urutCek = 0;
 
 function status(t, c = "") { $("status").textContent = t; $("status").className = c; $("status").hidden = !t; }
 function pesan(t, c = "") { $("pesan").textContent = t; $("pesan").className = c; }
@@ -30,6 +30,9 @@ $("b-keluar").onclick = () => signOut(auth);
 
 onAuthStateChanged(auth, async u => {
   if (stop) { stop(); stop = null; }
+  if (stopPetugas) { stopPetugas(); stopPetugas = null; }
+  $("nav-petugas").hidden = true; $("p-isi").textContent = ""; $("f-petugas").reset(); $("p-pesan").textContent = ""; $("saran").hidden = true;
+  document.querySelector('[data-hal="dashboard"]').click();
   data = []; user = null; peran = ""; render();
   $("form").reset(); pesan(""); $("cek").textContent = "";
   $("app").hidden = true; $("masuk").hidden = !!u;
@@ -49,6 +52,11 @@ onAuthStateChanged(auth, async u => {
   }
   status(""); $("app").hidden = false;
   $("siapa").textContent = "Petugas: " + user + " (" + peran + ")";
+  if (peran === "admin") {
+    $("nav-petugas").hidden = false;
+    stopPetugas = onSnapshot(collection(db, "petugas"), tampilPetugas,
+      () => pesanPetugas("Daftar petugas tidak bisa dibaca. Pastikan Rules baru sudah di-Publish.", "tolak"));
+  }
   stop = onSnapshot(query(collection(db, "transaksi"), orderBy("waktu", "desc")), s => {
     data = s.docs.map(d => {
       const x = d.data({ serverTimestamps: "estimate" });
@@ -70,7 +78,7 @@ document.querySelectorAll("[data-jenis]").forEach(b => b.onclick = () => {
   if (sibuk) return;
   jenis = b.dataset.jenis;
   document.querySelectorAll("[data-jenis]").forEach(x => x.setAttribute("aria-pressed", x === b));
-  $("form").hidden = false; $("form").reset(); pesan(""); cek(); $("nik").focus();
+  $("form").hidden = false; $("form").reset(); $("saran").hidden = true; pesan(""); cek(); $("nik").focus();
 });
 
 async function cek() {
@@ -93,7 +101,65 @@ async function cek() {
     if (urut === urutCek) { c.textContent = "Gagal memeriksa NIK. Periksa internet."; c.className = "tolak"; }
   }
 }
-$("nik").oninput = () => { $("nik").value = $("nik").value.replace(/\D/g, "").slice(0, 16); pesan(""); cek(); };
+$("nik").oninput = () => { $("nik").value = $("nik").value.replace(/\D/g, "").slice(0, 16); pesan(""); cek(); saran($("nik").value, 3); };
+$("nama").oninput = () => saran($("nama").value, 2);
+
+// Saran pembeli diambil dari transaksi yang sudah tersimpan
+function saran(teks, minimal) {
+  const q = teks.trim().toLowerCase(), kotak = $("saran");
+  kotak.textContent = ""; kotak.hidden = true;
+  if (q.length < minimal) return;
+  const orang = new Map(); // data urut terbaru dulu
+  for (const x of data) {
+    if (!orang.has(x.nik)) orang.set(x.nik, { nik: x.nik, nama: x.nama, alamat: x.alamat, beli: [] });
+    orang.get(x.nik).beli.push(NAMA[x.jenis]);
+  }
+  const cocok = [...orang.values()].filter(o => o.nik.startsWith(q) || o.nama.toLowerCase().includes(q))
+    .filter(o => !(o.nik === $("nik").value && o.nama === $("nama").value)).slice(0, 5);
+  for (const o of cocok) {
+    const b = document.createElement("button"), n = document.createElement("b"), k = document.createElement("small");
+    b.type = "button"; n.textContent = o.nama;
+    k.textContent = o.nik + " | sudah beli: " + o.beli.join(", ");
+    b.append(n, k);
+    b.onclick = () => {
+      $("nik").value = o.nik; $("nama").value = o.nama; $("alamat").value = o.alamat;
+      kotak.hidden = true; pesan(""); cek();
+    };
+    kotak.append(b);
+  }
+  kotak.hidden = !cocok.length;
+}
+
+function pesanPetugas(t, c = "") { $("p-pesan").textContent = t; $("p-pesan").className = c; }
+function tampilPetugas(s) {
+  $("p-isi").textContent = "";
+  for (const d of s.docs) {
+    const x = d.data(), tr = document.createElement("tr");
+    [x.nama || "-", d.id, x.peran].forEach(v => sel(tr, v));
+    const td = sel(tr, "");
+    if (d.id === user) td.textContent = "(Anda)";
+    else {
+      const b = document.createElement("button");
+      b.textContent = "Hapus";
+      b.onclick = async () => {
+        if (!confirm("Cabut akses " + d.id + "?")) return;
+        try { await deleteDoc(doc(db, "petugas", d.id)); pesanPetugas("Akses dicabut.", "ok"); }
+        catch (e) { pesanPetugas("Gagal menghapus.", "tolak"); }
+      };
+      td.append(b);
+    }
+    $("p-isi").append(tr);
+  }
+}
+$("f-petugas").onsubmit = async e => {
+  e.preventDefault();
+  const nama = $("p-nama").value.trim(), email = $("p-email").value.trim().toLowerCase();
+  if (email === user) { pesanPetugas("Akun Anda sendiri tidak bisa diubah dari sini.", "tolak"); return; }
+  try {
+    await setDoc(doc(db, "petugas", email), { nama, peran: $("p-peran").value });
+    $("f-petugas").reset(); pesanPetugas("Petugas " + email + " tersimpan.", "ok");
+  } catch (err) { pesanPetugas("Gagal menyimpan. Pastikan Rules baru sudah di-Publish.", "tolak"); }
+};
 
 $("form").onsubmit = async e => {
   e.preventDefault();
@@ -107,7 +173,7 @@ $("form").onsubmit = async e => {
       if ((await t.get(ref)).exists()) throw new Error("ganda");
       t.set(ref, { jenis: j, nik, nama, alamat, waktu: serverTimestamp(), petugas: user });
     });
-    $("form").reset(); pesan("Tersimpan: " + nama + ", " + NAMA[j] + ".", "ok"); $("nik").focus();
+    $("form").reset(); $("saran").hidden = true; pesan("Tersimpan: " + nama + ", " + NAMA[j] + ".", "ok"); $("nik").focus();
   } catch (err) {
     pesan(err.message === "ganda" ? "DITOLAK: NIK ini sudah membeli barang tersebut."
       : "Gagal menyimpan. Jangan serahkan barang sebelum transaksi tercatat.", "tolak");
